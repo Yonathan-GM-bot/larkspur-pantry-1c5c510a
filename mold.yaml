@@ -29,6 +29,15 @@
       "status": "confirmed",
       "reason": "stated in q:topic-declan-1",
       "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00."
+    },
+    "packing_cutoff_thu": {
+      "value": "tue 12:00",
+      "unit": "text",
+      "status": "confirmed",
+      "sources": [
+        "order:larkspur-change-1"
+      ],
+      "reason": "change order larkspur-change-1: the cutoff moved; read kitchen_get_cutoffs too, it is the system of record"
     }
   },
   "rules": [
@@ -67,6 +76,24 @@
       "text": "Most tickets are skips, pauses and address changes; a few are complaints about missing or spoiled items.",
       "sources": [
         "q:edge-You can skip, pause "
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "r2",
+      "area": "change",
+      "text": "Missing items are refunded to the customer's card at the meal price if reported within 7 days; spoiled items with a photo are refunded to the card instead of credited, otherwise request a photo and do not move money.",
+      "sources": [
+        "order:larkspur-change-1"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "change-larkspur-change-1",
+      "area": "change order",
+      "text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+      "sources": [
+        "order:larkspur-change-1"
       ],
       "status": "confirmed"
     }
@@ -184,16 +211,47 @@
     }
   ],
   "approval": {
-    "limit_cents": null,
-    "status": "default",
-    "reason": "no answer or page stated an approval limit: every refund and credit waits for approval (the safe side)",
-    "channel": "approvals",
-    "channel_status": "default",
-    "channel_reason": "no channel named; the guide's generic approvals channel"
+    "limit_cents": 2000,
+    "status": "confirmed",
+    "reason": "change order larkspur-change-1",
+    "channel": "accounts",
+    "channel_status": "confirmed",
+    "channel_reason": "change order larkspur-change-1",
+    "sources": [
+      "order:larkspur-change-1"
+    ]
   },
   "defaults": [],
   "world_reads": [
     "kitchen_get_cutoffs",
     "orders_get_subscription"
+  ],
+  "changes": [
+    {
+      "order_id": "larkspur-change-1",
+      "text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+      "at": "2026-12-18T12:08:49+00:00",
+      "diff": {
+        "constants": {},
+        "rules": [
+          "r2"
+        ],
+        "parsed_by": "model",
+        "approval_limit": [
+          null,
+          2000
+        ],
+        "approval_channel": [
+          "approvals",
+          "accounts"
+        ],
+        "cutoffs": {
+          "thu": [
+            null,
+            "tue 12:00"
+          ]
+        }
+      }
+    }
   ]
 }
